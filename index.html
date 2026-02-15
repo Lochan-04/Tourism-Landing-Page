@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nepal Travel</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">NEPAL<span>TRAVEL</span></div>
+    <ul class="nav-links">
+      <li><a href="#places">Places</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#" onclick="openModal()" style="color:var(--primary);">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>Explore The Himalayas</h1>
+    <p style="font-style:italic; font-size:1.2rem;">"The mountains are calling and I must go."</p>
+    
+    <a href="#places" class="hero-btn">Start Your Journey</a>
+  </div>
+  
+  <section id="places">
+    <h2 class="hidden">Destinations</h2>
+    <div class="grid">
+      <div class="card hidden"><img src="./pokhara1.webp"><h3>Pokhara</h3></div>
+      <div class="card hidden"><img src="./kathmandu temple2.webp"><h3>Kathmandu</h3></div>
+      <div class="card hidden"><img src="./lumbini.webp"><h3>Lumbini</h3></div>
+      <div class="card hidden"><img src="./everest base camp1.webp"><h3>Everest Camp</h3></div>
+    </div>
+  </section>
+
+  <section id="activities">
+    <h2 class="hidden">Adventures</h2>
+    <div class="grid">
+      <div class="card hidden"><img src="./paragliding.webp"><h3>Paragliding</h3></div>
+      <div class="card hidden"><img src="./hill trekking.webp"><h3>Trekking</h3></div>
+      <div class="card hidden"><img src="./airplane view.webp"><h3>Sky Tour</h3></div>
+      <div class="card hidden"><img src="./nepal boating.webp"><h3>Boating</h3></div>
+    </div>
+  </section>
+
+  <section class="cta-bottom hidden">
+    <h2>Ready for the Trip of a Lifetime?</h2>
+    <p>Book your adventure today and experience the magic of Nepal.</p>
+    <button onclick="openModal()" class="book-now-btn">Book Now</button>
+  </section>
+
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 style="margin-bottom:20px; font-size:2rem;">Book Your Trip</h2>
+      <form onsubmit="event.preventDefault(); alert('Booking Sent!'); closeModal();">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        
+        <label style="color:#aaa; font-size:0.9rem;">Travel Date</label>
+        <input type="date" required>
+        
+        <textarea rows="4" placeholder="Any special requests?"></textarea>
+        <button type="submit">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Designed by <strong>Lochan</strong></p>
+  </footer>
+
+
+
+
+  <script>
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    const hiddenElements = document.querySelectorAll('.hidden');
+    hiddenElements.forEach((el) => observer.observe(el));
+
+  
+    const modal = document.getElementById('bookingModal');
+
+    function openModal() {
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
